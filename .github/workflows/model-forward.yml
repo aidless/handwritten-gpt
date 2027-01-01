@@ -17,10 +17,10 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
 
@@ -30,7 +30,8 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.0.0"
-          python -m pip install pytest numpy
+          grep '^numpy' requirements.txt > "$RUNNER_TEMP/numpy.txt"
+          python -m pip install pytest -r "$RUNNER_TEMP/numpy.txt"
 
       - name: Forward shape/dtype tests
         run: python -m pytest tests -q
