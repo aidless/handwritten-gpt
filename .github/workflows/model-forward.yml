@@ -30,7 +30,8 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.0.0"
-          python -m pip install pytest numpy
+          grep '^numpy' requirements.txt > "$RUNNER_TEMP/numpy.txt"
+          python -m pip install pytest -r "$RUNNER_TEMP/numpy.txt"
 
       - name: Forward shape/dtype tests
         run: python -m pytest tests -q
