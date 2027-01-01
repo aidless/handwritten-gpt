@@ -29,7 +29,8 @@ jobs:
       - name: Install CPU torch
         run: |
           python -m pip install --upgrade pip
-          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.0.0"
+          grep '^torch' requirements.txt > "$RUNNER_TEMP/torch-cpu.txt"
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu -r "$RUNNER_TEMP/torch-cpu.txt"
           grep '^numpy' requirements.txt > "$RUNNER_TEMP/numpy.txt"
           python -m pip install pytest -r "$RUNNER_TEMP/numpy.txt"
 
